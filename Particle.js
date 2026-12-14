@@ -86,8 +86,49 @@ class Particle {
     }
 
     display() {
+        push();
+        translate(this.position.x, this.position.y);
+
+        if (this.role === "chaser") {
+            this.drawSpider();
+        } else {
+            noStroke();
+            fill(255);
+            ellipse(0, 0, this.size, this.size);
+        }
+
+        pop();
+    }
+
+    // 구 형태의 몸통을 유지한 채 다리만 붙인 거미
+    drawSpider() {
+        const s = this.size / 16;
+        scale(s);
+
+        // 진행 방향을 바라보게 회전 (기본은 위쪽을 향함)
+        rotate(this.velocity.heading() + HALF_PI);
+
+        // 다리 8개 (좌우 4개씩, 두 마디)
+        stroke(255);
+        strokeWeight(1.8);
+        noFill();
+        const angles = [-0.95, -0.35, 0.35, 0.95];
+        for (const side of [-1, 1]) {
+            for (const a of angles) {
+                const dx = side * cos(a);
+                const dy = sin(a);
+                beginShape();
+                vertex(side * 2, dy * 4);
+                vertex(dx * 10, dy * 10);
+                vertex(dx * 15, dy * 15 + 2);
+                endShape();
+            }
+        }
+
+        // 둥근 몸통: 배 + 머리
         noStroke();
         fill(255);
-        ellipse(this.position.x, this.position.y, this.size, this.size);
+        ellipse(0, 4, 13, 14);
+        ellipse(0, -4.5, 9.5, 9.5);
     }
 }
