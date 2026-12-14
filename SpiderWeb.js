@@ -22,7 +22,7 @@ class SpiderWeb {
 
     // 방사형 거미줄(살)의 각도
     this.spokes = [];
-    const spokeCount = 16;
+    const spokeCount = 18;
     for (let i = 0; i < spokeCount; i++) {
       this.spokes.push({
         angle: (TWO_PI * i) / spokeCount + random(-0.09, 0.09) - HALF_PI,
