@@ -36,14 +36,11 @@ class ParticleSystem {
                 let b = bPs[j];
                 if (a === b) continue;
 
-                // 화면이 이어진다고 보고 가장 짧은 방향의 거리를 구한다
                 let force = p5.Vector.sub(a.position, b.position);
-                if (force.x > width / 2) force.x -= width;
-                else if (force.x < -width / 2) force.x += width;
-                if (force.y > height / 2) force.y -= height;
-                else if (force.y < -height / 2) force.y += height;
-
                 let d = force.mag();
+                // 끌어당기는 쪽은 일정 간격보다 가까워지면 멈춰서 겹치지 않게 한다
+                if (g < 0 && d < 70) continue;
+
                 if (d > 0.2) {
                     force.mult(g);
                     force.div(max(d * d, 900));

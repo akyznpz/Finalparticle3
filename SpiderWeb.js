@@ -27,24 +27,26 @@ class SpiderWeb {
       this.spokes.push({
         angle: (TWO_PI * i) / spokeCount + random(-0.09, 0.09) - HALF_PI,
         bend: random(-0.05, 0.05),
-        reach: reach * random(0.9, 1.05),
+        reach: reach * random(1.0, 1.08),
       });
     }
 
     // 중심에서 바깥으로 갈수록 간격이 넓어지는 고리 반지름
     const radii = [];
     let r = 9;
-    while (r < reach * 0.94) {
+    while (r < reach * 1.12) {
       radii.push(r);
       r *= random(1.17, 1.3);
     }
+    // 마지막 고리는 반드시 캔버스 네 모서리 바깥까지 넘어가게 한다
+    radii.push(r);
 
     // 고리와 살이 만나는 점들 (살짝씩 흔들리게)
     this.nodes = radii.map((radius, k) => {
       return this.spokes.map((spoke, i) => {
         const t = radius / reach;
         const a = spoke.angle + spoke.bend * t + noise(k * 0.35, i * 0.6) * 0.08 - 0.04;
-        const rr = radius * (0.9 + noise(i * 0.5 + 10, k * 0.3) * 0.2);
+        const rr = radius * (0.95 + noise(i * 0.5 + 10, k * 0.3) * 0.1);
         return createVector(cx + cos(a) * rr, cy + sin(a) * rr);
       });
     });
